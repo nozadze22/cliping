@@ -1,4 +1,5 @@
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createReadStream } from 'node:fs';
@@ -40,5 +41,15 @@ export class R2Service {
 
   uploadFromPath(key: string, filePath: string, contentType: string) {
     return this.uploadFile(key, createReadStream(filePath), contentType);
+  }
+
+  getPresignedDownloadUrl(key: string, filename: string, expiresInSeconds = 3600) {
+    const safe = filename.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim().slice(0, 120) || 'clip';
+    const command = new GetObjectCommand({
+      Bucket: this.bucket,
+      Key: key,
+      ResponseContentDisposition: `attachment; filename="${safe}.mp4"`,
+    });
+    return getSignedUrl(this.client, command, { expiresIn: expiresInSeconds });
   }
 }

@@ -40,6 +40,7 @@ export class VideoPipelineProcessor extends WorkerHost {
         video.sourceUrl,
         videoId,
       );
+      await this.setStatus(videoId, 'uploading');
       const r2KeyOriginal = `videos/${videoId}/original`;
       await this.r2.uploadFromPath(r2KeyOriginal, sourcePath, 'video/mp4');
 

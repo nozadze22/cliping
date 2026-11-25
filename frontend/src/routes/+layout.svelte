@@ -8,6 +8,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<title>Cliping — YouTube Shorts AI</title>
 </svelte:head>
 
 {@render children()}

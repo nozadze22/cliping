@@ -31,6 +31,11 @@ export class VideosController {
     return { id: video.id, status: video.status };
   }
 
+  @Get('clips/:clipId/download')
+  getClipDownload(@Param('clipId') clipId: string) {
+    return this.videos.getClipDownload(clipId);
+  }
+
   @Get(':id')
   getVideo(@Param('id') id: string) {
     return this.videos.findOne(id);

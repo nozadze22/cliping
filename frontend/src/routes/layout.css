@@ -116,12 +116,35 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* YouTube-inspired dark theme */
+.yt-theme {
+	--background: #0f0f0f;
+	--foreground: #f1f1f1;
+	--card: #212121;
+	--card-foreground: #f1f1f1;
+	--popover: #282828;
+	--popover-foreground: #f1f1f1;
+	--primary: #ff0000;
+	--primary-foreground: #ffffff;
+	--secondary: #272727;
+	--secondary-foreground: #f1f1f1;
+	--muted: #272727;
+	--muted-foreground: #aaaaaa;
+	--accent: #3f3f3f;
+	--accent-foreground: #f1f1f1;
+	--destructive: #ff4e45;
+	--border: #3f3f3f;
+	--input: #121212;
+	--ring: #ff0000;
+	--radius: 0.75rem;
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
 	}
 	body {
-		@apply bg-background text-foreground;
+		@apply bg-background text-foreground antialiased;
 	}
 	html {
 		@apply font-sans;

@@ -20,8 +20,9 @@ export class YoutubeService {
 
     await this.run(this.ytDlpPath, [
       '--no-playlist',
+      '--no-update',
       '-f',
-      'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best',
+      'bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720][ext=mp4]/best[height<=720]',
       '-o',
       outputPath,
       sourceUrl,

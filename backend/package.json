@@ -18,7 +18,7 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "start:worker": "node dist/worker.main",
-    "start:worker:dev": "nest start --entryFile worker.main --watch",
+    "start:worker:dev": "nest build && nest start --entryFile worker.main --watch",
     "lint": "oxlint --type-aware src/ test/",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -27,7 +27,9 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1152.0",
+    "@aws-sdk/client-s3": "3.1177.0",
+    "@aws-sdk/s3-request-presigner": "3.1177.0",
+    "@google/generative-ai": "^0.24.1",
     "@nestjs/bullmq": "^12.0.0",
     "@nestjs/common": "^12.0.1",
     "@nestjs/config": "^12.0.1",
@@ -36,6 +38,7 @@
     "@prisma/client": "^6.19.0",
     "bullmq": "^6.3.17",
     "cookie": "^2.0.1",
+    "ioredis": "^6.1.0",
     "jose": "^6.2.12",
     "openai": "^7.39.0",
     "reflect-metadata": "^0.2.2",
@@ -60,5 +63,10 @@
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "vitest": "^4.1.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "@smithy/types": "4.20.0"
+    }
   }
 }

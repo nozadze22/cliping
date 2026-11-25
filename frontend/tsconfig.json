@@ -1,10 +1,9 @@
 {
-	"extends": "./node_modules/$app/tsconfig.json",
+	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
-		"types": [
-			"node"
-		]
+		"types": ["node", "$app/types"]
 	},
-	"include": ["src", "vite.config.ts"]
+	"include": ["src", "test", "*"],
+	"exclude": ["src/service-worker"]
 }
